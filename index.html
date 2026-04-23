@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chapter 1: Eylia's Reality 🌌</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&family=Playfair+Display:ital,wght@1,900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --heart-color: #ff0055;
+            --glow: rgba(255, 0, 85, 0.6);
+            --bg-dark: #030305;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1200px;
+        }
+
+        /* --- World-Class Nebula Background --- */
+        #universe {
+            position: fixed; width: 100vw; height: 100vh;
+            z-index: -1; background: radial-gradient(circle at center, #0d121d 0%, #030305 100%);
+        }
+        .nebula {
+            position: absolute; width: 200%; height: 200%;
+            top: -50%; left: -50%;
+            background: radial-gradient(circle at center, rgba(255, 0, 85, 0.07) 0%, rgba(70, 0, 255, 0.07) 30%, transparent 60%);
+            animation: spaceDrift 30s infinite alternate linear;
+        }
+        @keyframes spaceDrift { from { transform: rotate(0deg) scale(1); } to { transform: rotate(15deg) scale(1.1); } }
+
+        .star {
+            position: absolute; background: #fff; border-radius: 50%;
+            filter: drop-shadow(0 0 5px #fff);
+            animation: twinkle var(--t) infinite ease-in-out;
+        }
+        @keyframes twinkle { 0%, 100% { opacity: 0.2; transform: scale(1); } 50% { opacity: 1; transform: scale(1.3); } }
+
+        /* --- Floating Glass Artifact --- */
+        #glass-artifact {
+            width: 90%; max-width: 480px;
+            background: rgba(255, 255, 255, 0.015);
+            backdrop-filter: blur(35px);
+            -webkit-backdrop-filter: blur(35px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 40px;
+            padding: 60px 30px;
+            text-align: center;
+            box-shadow: 0 50px 150px rgba(0,0,0,0.9);
+            z-index: 100;
+            transform-style: preserve-3d;
+        }
+
+        /* --- The Talking Heart --- */
+        .heart-reactor {
+            font-size: 85px; margin-bottom: 20px;
+            display: inline-block; filter: drop-shadow(0 0 35px var(--heart-color));
+            animation: breathe 1.5s infinite ease-in-out;
+        }
+        @keyframes breathe { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px var(--heart-color)); } 50% { transform: scale(1.2); filter: drop-shadow(0 0 45px var(--heart-color)); } }
+
+        .heart-subtitle {
+            font-family: 'Pacifico', cursive; color: var(--heart-color);
+            font-size: 12px; letter-spacing: 5px; opacity: 0.6; margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        /* --- Storyboard Typography --- */
+        #story-text { min-height: 140px; font-size: 20px; line-height: 1.8; font-weight: 300; letter-spacing: 0.5px; }
+        .highlight { color: #ff80ab; font-weight: 600; text-shadow: 0 0 10px rgba(255, 128, 171, 0.3); }
+
+        .manga-legacy {
+            font-family: 'Playfair Display', serif; font-size: 22px;
+            background: linear-gradient(to right, #ffffff, #ff4d6d, #ffffff);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            font-style: italic; font-weight: 900; margin: 30px 0; display: block;
+        }
+
+        .ultimate-proposal {
+            font-family: 'Pacifico', cursive; font-size: 40px;
+            color: #fff; text-shadow: 0 0 30px var(--heart-color);
+            display: block; margin: 25px 0;
+        }
+
+        /* --- Interactive UI --- */
+        #interaction-panel { display: none; margin-top: 40px; }
+        input {
+            background: transparent; border: none; border-bottom: 1.5px solid rgba(255, 255, 255, 0.15);
+            color: #fff; padding: 15px; width: 100%; text-align: center;
+            font-size: 18px; outline: none; transition: 0.5s; margin-bottom: 30px;
+        }
+        input:focus { border-bottom-color: var(--heart-color); }
+
+        .btn-art {
+            background: #fff; color: #000; border: none;
+            padding: 18px 55px; border-radius: 100px;
+            font-weight: 700; cursor: pointer; transition: 0.4s;
+            text-transform: uppercase; letter-spacing: 3px; font-size: 11px;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+        }
+        .btn-art:hover { transform: translateY(-3px); background: var(--heart-color); color: #fff; box-shadow: 0 15px 40px var(--glow); }
+    </style>
+</head>
+<body>
+
+    <div id="universe">
+        <div class="nebula"></div>
+    </div>
+
+    <div id="glass-artifact">
+        <div class="heart-reactor">💓</div>
+        <div class="heart-subtitle">Manav's Soul Frequency</div>
+        
+        <div id="story-text"></div>
+
+        <div id="interaction-panel">
+            <input type="text" id="user-input" placeholder="Your heart's whisper..." autocomplete="off">
+            <br>
+            <button class="btn-art" onclick="handleFlow()">Next Chapter</button>
+        </div>
+    </div>
+
+    <script>
+        // Starfield Generator
+        function populateStars() {
+            const container = document.body;
+            for(let i=0; i<100; i++) {
+                let star = document.createElement('div');
+                star.className = 'star';
+                let size = Math.random() * 2.5 + 'px';
+                star.style.width = size; star.style.height = size;
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.setProperty('--t', Math.random() * 3 + 2 + 's');
+                container.appendChild(star);
+            }
+        }
+
+        const narrative = [
+            { t: "Eylia... I've spent thousands of lines of code searching for a way to say this.", s: "white", m: "msg" },
+            { t: "But my heart realized it's simpler than any logic. 🙂", s: "white", m: "msg" },
+            { t: "1. When Manav makes you laugh with his silly jokes, what's the first thing you feel?\n   A) A smile I can't hide 🙂\n   B) A moment I want to freeze 💓", s: "highlight", m: "ask", r: "He lives for that smile. It's his favorite algorithm. 🫠" },
+            { t: "2. If we could exist in any reality, would you choose the one where we stay like this forever?\n   A) Definitely 🌸\n   B) It's fate! ✨", s: "highlight", m: "ask", r: "Fate brought us here, but your heart keeps us together. 💓" },
+            { t: "Eylia, before the galaxy fades... I want to share my favorite truth with you.", s: "white", m: "msg" },
+            { t: "“I wanted to tell you that… wherever you may be in the world, I’ll search for you again no matter what. You're my favorite reality.” ✨🌸", s: "manga-legacy", m: "msg" },
+            { t: "Eylia... will you be my girlfriend? 💓🫠", s: "ultimate-proposal", m: "msg" },
+            { t: "Chapter 1 Complete. 🙂\nManav is waiting for your answer. Go make his reality come true. 🌌", s: "white", m: "msg" }
+        ];
+
+        let pointer = 0;
+        const screen = document.getElementById('story-text');
+        const panel = document.getElementById('interaction-panel');
+
+        function draw(txt, cls, next) {
+            screen.innerHTML = "";
+            let i = 0;
+            let el = document.createElement('span');
+            el.className = cls;
+            screen.appendChild(el);
+            function type() {
+                if(i < txt.length) { el.textContent += txt[i++]; setTimeout(type, 45); }
+                else if(next) next();
+            }
+            type();
+        }
+
+        function execute() {
+            if(pointer >= narrative.length) return;
+            let step = narrative[pointer];
+            panel.style.display = "none";
+            if(step.m === "msg") {
+                draw(step.t, step.s, () => {
+                    setTimeout(() => { pointer++; execute(); }, 3800);
+                });
+            } else {
+                draw(step.t, step.s, () => {
+                    panel.style.display = "block";
+                    document.getElementById('user-input').focus();
+                });
+            }
+        }
+
+        function handleFlow() {
+            if(document.getElementById('user-input').value.trim() === "") return;
+            panel.style.display = "none";
+            draw(narrative[pointer].r, "white", () => {
+                setTimeout(() => { pointer++; execute(); }, 2800);
+            });
+        }
+
+        window.onload = () => { populateStars(); setTimeout(execute, 1000); };
+    </script>
+</body>
+</html>
